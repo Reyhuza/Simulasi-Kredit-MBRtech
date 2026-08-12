@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Kredit MBRtech</title>
+    <style>
+        /* CSS RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* HERO BANNER SECTION */
+        .hero-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+        }
+        .hero-banner {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+        .hero-title-box {
+            padding: 20px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .hero-title-box h1 {
+            font-size: 18px;
+            color: #111;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .hero-title-box p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* FORM STRUCTURE (Astra Honda Style) */
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            background: #fff;
+            padding: 15px;
+        }
+        .section-divider {
+            height: 4px;
+            background-color: #d32f2f;
+            width: 50px;
+            margin: 25px 0 10px 0;
+        }
+        .section-title {
+            color: #d32f2f;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            background-color: #fff;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #d32f2f;
+        }
+
+        /* PRIVACY CHECKBOX */
+        .privacy-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 25px 0;
+        }
+        .privacy-group input[type="checkbox"] {
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            accent-color: #d32f2f;
+        }
+        .privacy-group label {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .privacy-group label a {
+            color: #d32f2f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* BUTTON SUBMIT */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 25px; /* Membuat sudut tumpul elips sempurna seperti Honda */
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .btn-submit:hover {
+            background-color: #b71c1c;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HERO BANNER -->
+    <div class="hero-container">
+        <!-- Ganti src dengan URL gambar produk/spanduk MBRtech Anda -->
+        <img class="hero-banner" src="contoh_spanduk.png" alt="Spanduk MBRtech">
+        <div class="hero-title-box">
+            <h1>Cek Simulasi Kredit Perangkat MBRtech Dapat dan Dapatkan Penawaran Menarik!</h1>
+            <p>Cek simulasi kredit produk MBRtech terbaru udah ga ribet lagi Brosis. Yuk isi form di bawah ini!</p>
+        </div>
+    </div>
+
+    <!-- 2. FORMULIR MULTI-SECTION -->
+    <div class="form-container">
+        <form id="kreditForm" onsubmit="handleFormSubmit(event)">
+            
+            <!-- SECTION 1: DATA DIRI -->
+            <div class="section-divider"></div>
+            <div class="section-title">Informasi Data Diri</div>
+            
+            <div class="form-group">
+                <label>Nama</label>
+                <input type="text" placeholder="Nama Lengkap" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="nama@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>No. Handphone</label>
+                <input type="tel" placeholder="08XXXXXXXXXX" required>
+            </div>
+
+            <!-- SECTION 2: INFORMASI PEMBELIAN -->
+            <div class="section-divider"></div>
+            <div class="section-title">Informasi Pembelian</div>
+            
+            <div class="form-group">
+                <label>Tipe Produk MBRtech</label>
+                <select id="tipeProduk" required>
+                    <option value="" disabled selected>Pilih Tipe Perangkat</option>
+                    <option value="C4FI">C4FI Standalone Quickshifter (4 Cylinder)</option>
+                    <option value="C2FI-C">C2FI-C Standalone Quickshifter (CBR250RR)</option>
+                    <option value="B4FI">B4FI Launch Control & Pit Lane Limitter</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Down Payment (DP)</label>
+                <select id="downPayment" required>
+                    <option value="" disabled selected>Pilih Down Payment</option>
+                    <option value="20%">20% dari Harga Produk</option>
+                    <option value="30%">30% dari Harga Produk</option>
+                    <option value="40%">40% dari Harga Produk</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Rencana Jumlah Tenor</label>
+                <select id="tenor" required>
+                    <option value="" disabled selected>Pilih Rencana Jumlah Tenor</option>
+                    <option value="3">3 Bulan</option>
+                    <option value="6">6 Bulan</option>
+                    <option value="12">12 Bulan</option>
+                </select>
+            </div>
+
+            <!-- SECTION 3: DEALER TUJUAN -->
+            <div class="section-divider"></div>
+            <div class="section-title">Dealer Tujuan</div>
+            
+            <div class="form-group">
+                <label>Provinsi</label>
+                <select id="provinsi" onchange="updateKota()" required>
+                    <option value="" disabled selected>Pilih Provinsi Dealer Tujuan</option>
+                    <option value="Jawa Timur">Jawa Timur</option>
+                    <option value="Jawa Barat">Jawa Barat</option>
+                    <option value="DKI Jakarta">DKI Jakarta</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Kota</label>
+                <select id="kota" required>
+                    <option value="" disabled selected>Pilih Kota Dealer Tujuan</option>
+                    <option value="3">Sidoarjo</option>
+                </select>
+            </div>
+
+            <!-- PRIVACY POLICY & SUBMIT -->
+            <div class="privacy-group">
+                <input type="checkbox" id="privacy" required>
+                <label for="privacy">Mengizinkan PT MBRtech Racing untuk menggunakan informasi di atas dan menghubungi Saya melalui email dan/atau telepon atau sarana komunikasi pribadi lainnya untuk kegiatan pelayanan kepada customer sesuai dengan <a href="#">persetujuan privasi</a>.</label>
+            </div>
+
+            <button type="submit" class="btn-submit">Kirim</button>
+        </form>
+    </div>
+
+    <!-- 3. JAVASCRIPT LOGIC (Conditional Dropdown & Action) -->
+    <script>
+       // Aksi ketika tombol Kirim ditekan (Kirim data ke WhatsApp)
+        function handleFormSubmit(event) {
+                event.preventDefault();
+    
+    // Ambil data dari elemen formulir
+            const nama = event.target[0].value;
+            const email = event.target[1].value;
+            const hp = event.target[2].value;
+            const produk = document.getElementById("tipeProduk").value;
+            const dp = document.getElementById("downPayment").value;
+            const tenor = document.getElementById("tenor").value;
+            const provinsi = document.getElementById("provinsi").value;
+            const kota = document.getElementById("kota").value;
+
+    // GANTI INI: Masukkan nomor WhatsApp Admin MBRtech (awali dengan kode negara 62, jangan pakai angka 0)
+            const nomorWA = "6285177424304  "; 
+
+    // Susun template pesan teks
+            const teksPesan = `Halo Admin MBRtech,%0A%0ASaya ingin mengajukan Simulasi Kredit Perangkat MBRtech dengan detail berikut:%0A%0A` +
+                      `*1. INFORMASI DATA DIRI*%0A` +
+                      `- Nama: ${nama}%0A` +
+                      `- Email: ${email}%0A` +
+                      `- No. HP: ${hp}%0A%0A` +
+                      `*2. INFORMASI PEMBELIAN*%0A` +
+                      `- Tipe Produk: ${produk}%0A` +
+                      `- Down Payment (DP): ${dp}%0A` +
+                      `- Tenor: ${tenor} Bulan%0A%0A` +
+                      `*3. DEALER TUJUAN*%0A` +
+                      `- Provinsi: ${provinsi}%0A` +
+                      `- Kota: ${kota}%0A%0A` +
+                      `Mohon segera diproses dan dihubungi kembali. Terima kasih!`;
+
+    // Buka aplikasi WhatsApp secara otomatis
+        window.open(`https://whatsapp.com/{6285177424304}&text=${teksPesan}`, '_blank');}
+    </script>
+</body>
+</html>
