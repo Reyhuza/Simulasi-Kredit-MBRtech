@@ -133,16 +133,53 @@
         .btn-submit:hover {
             background-color: #b71c1c;
         }
+
+        /* KOTAK HITAM NAVIGASI ALA HONDA */
+        .honda-black-bar {
+            background-color: #111111; /* Warna hitam pekat */
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 0 10px;
+            overflow-x: auto; /* Biar bisa digeser di HP jika kepanjangan */
+        }
+        .tab-item {
+            color: #888; /* Warna teks tidak aktif agak abu-abu */
+            font-size: 12px;
+            font-weight: bold;
+            padding: 15px 20px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-item:hover {
+            color: #fff;
+        }
+        /* Gaya untuk Tab yang sedang aktif/dipilih */
+        .tab-item.active {
+            color: #fff; /* Teks putih terang */
+            border-bottom: 3px solid #d32f2f; /* Garis bawah merah tegas khas Honda */
+        }
     </style>
 </head>
 <body>
 
     <!-- 1. HERO BANNER -->
     <div class="hero-container">
-        <!-- Ganti src dengan URL gambar produk/spanduk MBRtech Anda -->
+        <!-- Gambar Spanduk Anda -->
         <img class="hero-banner" src="contoh_spanduk.png" alt="Spanduk MBRtech">
+        
+        <!-- KOTAK HITAM ALA HONDA (TAMBAHKAN KODE INI) -->
+        <div class="honda-black-bar">
+            <div class="tab-item active">RACING</div>
+            <div class="tab-item">STREET</div>
+            <div class="tab-item">TOURING</div>
+        </div>
+
         <div class="hero-title-box">
-            <h1>Cek Simulasi Kredit Perangkat MBRtech Dapat dan Dapatkan Penawaran Menarik!</h1>
+            <h1>Cek Simulasi Kredit Perangkat MBRtech dan Dapatkan Penawaran Menarik!</h1>
             <p>Cek simulasi kredit produk MBRtech terbaru udah ga ribet lagi Brosis. Yuk isi form di bawah ini!</p>
         </div>
     </div>
